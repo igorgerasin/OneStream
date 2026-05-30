@@ -1,0 +1,52 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.14.36915.13
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "OneStreamClient", "OneStreamClient\OneStreamClient.csproj", "{9DFE3046-3579-4FE9-AF76-7BC17733ED28}"
+	ProjectSection(ProjectDependencies) = postProject
+		{B3CCA201-3A94-46B3-A928-76A85326427D} = {B3CCA201-3A94-46B3-A928-76A85326427D}
+	EndProjectSection
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "OneStreamServer", "OneStreamServer\OneStreamServer.csproj", "{3F4F865E-62A7-4871-A1A7-34E8CA582446}"
+	ProjectSection(ProjectDependencies) = postProject
+		{B3CCA201-3A94-46B3-A928-76A85326427D} = {B3CCA201-3A94-46B3-A928-76A85326427D}
+	EndProjectSection
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SharedLibrary", "SharedLibrary\SharedLibrary.csproj", "{B3CCA201-3A94-46B3-A928-76A85326427D}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "OneStreamAdmin", "OneStreamAdmin\OneStreamAdmin.csproj", "{5AED6343-9F47-4152-B443-E463E0ADD2A9}"
+	ProjectSection(ProjectDependencies) = postProject
+		{B3CCA201-3A94-46B3-A928-76A85326427D} = {B3CCA201-3A94-46B3-A928-76A85326427D}
+	EndProjectSection
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{9DFE3046-3579-4FE9-AF76-7BC17733ED28}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{9DFE3046-3579-4FE9-AF76-7BC17733ED28}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{9DFE3046-3579-4FE9-AF76-7BC17733ED28}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{9DFE3046-3579-4FE9-AF76-7BC17733ED28}.Release|Any CPU.Build.0 = Release|Any CPU
+		{3F4F865E-62A7-4871-A1A7-34E8CA582446}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{3F4F865E-62A7-4871-A1A7-34E8CA582446}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{3F4F865E-62A7-4871-A1A7-34E8CA582446}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{3F4F865E-62A7-4871-A1A7-34E8CA582446}.Release|Any CPU.Build.0 = Release|Any CPU
+		{B3CCA201-3A94-46B3-A928-76A85326427D}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{B3CCA201-3A94-46B3-A928-76A85326427D}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{B3CCA201-3A94-46B3-A928-76A85326427D}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{B3CCA201-3A94-46B3-A928-76A85326427D}.Release|Any CPU.Build.0 = Release|Any CPU
+		{5AED6343-9F47-4152-B443-E463E0ADD2A9}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{5AED6343-9F47-4152-B443-E463E0ADD2A9}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{5AED6343-9F47-4152-B443-E463E0ADD2A9}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{5AED6343-9F47-4152-B443-E463E0ADD2A9}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {35F154B1-F97F-46E4-A913-DC102BEDF781}
+	EndGlobalSection
+EndGlobal

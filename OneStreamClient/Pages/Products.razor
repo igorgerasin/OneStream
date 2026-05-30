@@ -1,0 +1,69 @@
+﻿@page "/products"
+
+
+@using OneStreamClient.Services
+@using SharedLibrary
+
+@inject HttpClient Http
+@inject IProductService prodService;
+
+<main id="main" class="main">
+
+<div class="container-fluid blog p-0 mt-5">
+    <div class="row g-0">
+
+        <div class="text-center wow fadeIn" data-wow-delay="0.1s">
+            <h1 class="font-dancing-script text-primary">Products</h1>
+        </div>
+
+        @if (listProds == null || listProds.Count < 10)
+        {
+
+            <div class="text-center">
+                <h4>Please wait ...</h4>
+                <br />
+                <img src="/img/loading4.gif" alt="Loading..." />
+            </div>
+        }
+        else
+        {
+            @foreach (var prod in listProds)
+            {
+                <div class="col-md-6 col-lg-4 p-2">
+                    <div class="service-item h-100 p-4 border-bottom border-lg-end wow fadeIn"
+                         data-wow-delay="0.3s">
+                        <img class="img-fluid" src="http://api.rimanicd.com/images/@prod.ImageUrl" alt="">
+                        <h5 class="mb-3">@prod.ProdName</h5>
+
+                        <div class="row">
+
+                            <NavLink class="btn btn-sm btn-primary text-uppercase" href="@($"details/{prod.Id}")">
+                                Make Request <i class="bi bi-arrow-right"></i>
+                            </NavLink>
+
+                        </div>
+
+                    </div>
+                </div>
+
+            }
+        }
+
+    </div>
+</div>
+
+</main>
+
+@code {
+
+    List<Product> listProds = new List<Product>();
+
+    protected override async Task OnInitializedAsync()
+    {
+        listProds = await prodService.List();
+    }
+
+}
+
+
+

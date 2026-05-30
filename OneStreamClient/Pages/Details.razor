@@ -1,0 +1,100 @@
+﻿@page "/details/{prid}"
+@using OneStreamClient.Services
+@using SharedLibrary
+
+
+@inject HttpClient Http
+@inject IProductService prodService;
+@inject IConfiguration Configuration;
+@inject IJSRuntime JS;
+@inject NavigationManager NavManager
+
+<main id="main" class="main">
+
+<div class="container-fluid blog p-0 mt-5">
+    <div class="row g-0">
+
+        <div class="text-center wow fadeIn" data-wow-delay="0.1s">
+            <h1 class="font-dancing-script text-primary">Product Details</h1>
+
+        </div>
+
+        <div class="row p-4 border-2">
+
+            @if (prod == null)
+            {
+                <div class="text-center">
+                    <h4>Please wait ...</h4>
+                    <br />
+                    <img src="/img/loading4.gif" alt="Loading..." />
+                </div>
+            }
+            else
+            {
+
+
+                <div class="col-md-6 wow fadeIn" data-wow-delay="0.3s">
+                    <div class="h-100 p-4">
+
+                        <img class="img-fluid w-75 h-75" src="https://api.rimanicd.com/images/@prod.ImageUrl"
+                             alt="" style="object-fit: cover;">
+                    </div>
+                </div>
+
+                <div class="col-md-6 wow fadeIn" data-wow-delay="0.5s">
+                    <div class="h-100 d-flex flex-column justify-content-center bg-light px-4 py-5">
+
+                        <h3 class="mb-4">
+                            @prod.ProdName
+                        </h3>
+
+                        <div>
+
+                            <button type="submit" class="btn btn-dark align-self-start text-uppercase" @onclick="HandleValidSubmit">
+                                Back to Products <i class="bi bi-arrow-right"></i>
+                            </button>
+                        </div>
+
+                    </div>
+                </div>
+
+
+            }
+
+        </div>
+
+    </div>
+</div>
+
+</main>
+
+
+@code {
+
+    [Parameter]
+    public string? prid { get; set; }
+
+    Product prod = new Product();
+
+    protected override async Task OnInitializedAsync()
+    {
+        int pid = int.Parse(prid);
+        prod = await prodService.GetProduct(pid);
+    }
+
+    private async void HandleValidSubmit()
+    {
+
+        NavManager.NavigateTo("/products");
+    }
+
+    // private static int RandomNumber(int min, int max)
+    // {
+    //     Random random = new Random();
+    //     return random.Next(min, max);
+    // }
+}
+
+
+
+

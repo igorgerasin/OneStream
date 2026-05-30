@@ -1,0 +1,200 @@
+﻿@page "/categories"
+
+@inject IProductService prodService
+@using OneStreamClient.Services
+@using SharedLibrary
+@inject IJSRuntime JS;
+
+<main id="main" class="main">
+
+    <div class="container-fluid blog p-0 mt-5">
+        <div class="row g-0">
+
+            <div class="text-center wow fadeIn" data-wow-delay="0.1s">
+                    <h1 class="font-dancing-script text-primary">Categories</h1>
+            </div>
+
+            <div class="p-4">
+
+                @if (categories == null)
+                {
+                    <div class="text-center">
+                        <h4>Please wait ...</h4>
+                        <br />
+                        <img src="/img/loading4.gif" alt="Loading..." />
+                    </div>
+                }
+                else
+                {
+                    <div class="table-responsive col-md-6">
+
+                        <table class="table table-striped table-bordered">
+
+                            <thead>
+                                <tr>
+                                    <th>Name</th>
+
+                                    <th></th>
+                                </tr>
+                            </thead>
+
+                            <tbody>
+                                @foreach (var categ in categories)
+                                {
+                                    <tr>
+                                        <td>@categ.CategName</td>
+
+                                        <td>
+                                            <button type="button" class="btn btn-info btn-sm mr-1"
+
+                                                    @onclick="(() => editClick(categ))">
+                                                <i></i> Edit
+                                            </button>
+                                            <button type="button" class="btn btn-danger btn-sm mr-1"
+                                                    @onclick="(() => deleteClick(categ.Id))">
+                                                <i></i> Delete
+                                            </button>
+
+                                        </td>
+
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+
+                    </div>
+
+                    <button type="button" class="btn btn-primary" 
+                            @onclick="addClick">
+                        Add Category
+
+                    </button>
+                }
+            </div>
+
+        </div>
+
+        <div class="modal @modalClass" id="basicModal" tabindex="-1" style="display:@modalDisplay;">
+            <div class="modal-dialog">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title">@modalTitle</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body">
+
+                        <div class="input-group mb-3">
+                            <span class="input-group-text">Category Name</span>
+                            <input type="text" class="form-control" @bind="category.CategName" />
+                        </div>
+
+
+                        @if (modalTitle == "Add Category")
+                        {
+                            <button type="button" class="btn btn-primary" @onclick="InsertCategory">
+                                Apply Changes
+                            </button>
+                        }
+                        else
+                        {
+                            <button type="button" class="btn btn-primary" @onclick="UpdateCategory">
+                                Apply Changes
+                            </button>
+                        }
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+
+    </div>
+</main>
+
+<link rel="stylesheet" href="https://www.w3schools.com/w3css/4/w3.css">
+
+@code {
+
+    private IEnumerable<Category> categories = null;
+    private Category category = new Category();
+
+    private string modalTitle = "Add Category";
+    private string oldText = "";
+    private string oldName = "";
+    // private int categoryId = 0;
+    private string modalDisplay = "none;";
+    private string modalClass = "fade;";
+
+    protected override async Task OnInitializedAsync()
+    {
+        await refreshData();
+    }
+
+    private async Task refreshData()
+    {
+        categories = await prodService.GetCategories();
+    }
+
+    private async Task deleteClick(int id)
+    {
+        if (!await JS.InvokeAsync<bool>("confirm", "Are you sure delete the category?"))
+        {
+            return;
+        }
+
+        await prodService.DeleteCategory(id);
+        await refreshData();
+    }
+
+    private void addClick()
+    {
+        category = new Category();
+        modalTitle = "Add Category";
+        showModal();
+    }
+
+    private void editClick(Category categ)
+    {
+        category = categ;
+        modalTitle = "Edit Category";
+        showModal();
+    }
+
+    private async Task UpdateCategory()
+    {
+        if (category.CategName != "")
+        {
+            await prodService.UpdateCategory(category);
+            await refreshData();
+        }
+
+        closeModal();
+    }
+
+    private async Task InsertCategory()
+    {
+        if (category.CategName != "")
+        {
+            await prodService.AddCategory(category);
+            await refreshData();
+        }
+
+        closeModal();
+    }
+
+    private void closeModal()
+    {
+        modalClass = "fade";
+        modalDisplay = "none;";
+        StateHasChanged();
+    }
+
+    private void showModal()
+    {
+        modalClass = "show";
+        modalDisplay = "block;";
+        StateHasChanged();
+    }
+
+}
+
